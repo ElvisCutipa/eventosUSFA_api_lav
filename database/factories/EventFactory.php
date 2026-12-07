@@ -10,15 +10,17 @@ use Illuminate\Database\Eloquent\Factories\Factory;
  */
 class EventFactory extends Factory
 {
-    /**
-     * Define the model's default state.
-     *
-     * @return array<string, mixed>
-     */
+    protected $model = Event::class;
+
     public function definition(): array
     {
         return [
-            //
+            'title' => fake()->sentence(3),
+            'description' => fake()->paragraph(),
+            'category' => fake()->randomElement(['Academico', 'Tecnologia', 'Cultural', 'Deportivo']),
+            'event_date' => fake()->dateTimeBetween('+1 day', '+1 month')->format('Y-m-d'),
+            'location' => fake()->city(),
+            'capacity' => fake()->numberBetween(20, 200),
         ];
     }
 }

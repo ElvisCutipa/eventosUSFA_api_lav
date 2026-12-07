@@ -9,7 +9,6 @@ class Event extends Model
 {
     use HasFactory;
 
-    // Campos que se pueden registrar o actualizar.
     protected $fillable = [
         'title',
         'description',
@@ -18,13 +17,4 @@ class Event extends Model
         'location',
         'capacity',
     ];
-
-    // Tipos de datos de los campos.
-    protected function casts(): array
-    {
-        return [
-            'event_date' => 'date',
-            'capacity' => 'integer',
-        ];
-    }
 }
