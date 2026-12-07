@@ -1,6 +1,6 @@
 ## API REST · Events (`/api/events`)
 
-Base URL local (`php artisan serve`): `http://127.0.0.1:8000/api`
+Base URL local (`php artisan serve`): `[http://127.0.0.1:8000/api](http://127.0.0.1:8000/api)`
 
 ### Endpoints disponibles
 
@@ -18,3 +18,4 @@ Base URL local (`php artisan serve`): `http://127.0.0.1:8000/api`
 php artisan migrate:fresh --seed
 php artisan route:list --path=api/events
 php artisan test
+```
