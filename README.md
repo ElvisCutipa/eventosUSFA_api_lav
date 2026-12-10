@@ -1,21 +1,26 @@
-## API REST · Events (`/api/events`)
+# EventosUSFAapi
 
-Base URL local (`php artisan serve`): `[http://127.0.0.1:8000/api](http://127.0.0.1:8000/api)`
+API REST en Laravel 13 con SQLite y SPA en Vue 3 + Vite para gestionar eventos (`Event`).
 
-### Endpoints disponibles
+## Endpoints (`/api/events`)
 
-| Método | URL | Ejemplo de entrada (JSON) | Status esperado |
-|---|---|---|---|
-| `GET` | `/api/events` | — | `200` |
-| `GET` | `/api/events/{event}` | — | `200` / `404` |
-| `POST` | `/api/events` | `{"title":"Feria Tecnologica USFA","description":"Presentacion de proyectos","category":"Tecnologia","event_date":"2026-12-15","location":"Auditorio USFA","capacity":100}` | `201` / `422` |
-| `PUT` / `PATCH` | `/api/events/{event}` | `{"title":"Feria Tecnologica Actualizada","description":"Nueva descripcion","category":"Tecnologia","event_date":"2026-12-20","location":"Auditorio USFA","capacity":120}` | `200` / `404` / `422` |
-| `DELETE` | `/api/events/{event}` | — | `200` / `404` |
+### Listar eventos
+- **Método / URL:** `GET http://127.0.0.1:8000/api/events`
+- **Status esperado:** `200`
 
-### Verificación en terminal
+### Ver detalle de un evento
+- **Método / URL:** `GET http://127.0.0.1:8000/api/events/{id}`
+- **Status esperado:** `200` | `404` si no existe
 
-```bash
-php artisan migrate:fresh --seed
-php artisan route:list --path=api/events
-php artisan test
-```
+### Crear evento
+- **Método / URL:** `POST http://127.0.0.1:8000/api/events`
+- **Ejemplo de entrada (JSON):**
+```json
+{
+  "title": "Feria de Tecnología USFA",
+  "description": "Presentación de proyectos de ingeniería.",
+  "category": "Académico",
+  "event_date": "2026-12-15",
+  "location": "Auditorio Central",
+  "capacity": 120
+}
