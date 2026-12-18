@@ -1,4 +1,10 @@
-const apiBaseUrl = (import.meta.env.VITE_API_BASE_URL ?? 'http://127.0.0.1:8000').replace(/\/+$/, '');
+const rawBaseUrl = (
+  import.meta.env.VITE_API_BASE_URL ??
+  import.meta.env.VITE_API_URL ??
+  'https://eventosusfa-api-q28f.onrender.com'
+).replace(/\/+$/, '');
+
+const apiBaseUrl = rawBaseUrl.endsWith('/api') ? rawBaseUrl.slice(0, -4) : rawBaseUrl;
 
 export async function getEvents() {
   const response = await fetch(`${apiBaseUrl}/api/events`, {
@@ -56,4 +62,20 @@ export async function saveEvent(eventData) {
   }
 
   return payload.data ?? payload;
+}
+
+export async function deleteEvent(eventId) {
+  const response = await fetch(`${apiBaseUrl}/api/events/${eventId}`, {
+    method: 'DELETE',
+    headers: {
+      Accept: 'application/json',
+    },
+  });
+
+  if (!response.ok) {
+    const payload = await response.json().catch(() => ({}));
+    throw new Error(payload.message || `Error al eliminar el evento (HTTP ${response.status})`);
+  }
+
+  return response.json().catch(() => ({}));
 }
